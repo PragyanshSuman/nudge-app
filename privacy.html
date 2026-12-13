@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nudge · Privacy policy</title>
+  <link rel="icon" href="icon.svg">
+  <style>
+    :root { color-scheme: light dark; --bg: #f6f7f9; --card: #fff; --text: #1b1f24; --muted: #5b6573; --accent: #257de0; --border: #e3e7ec; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #111317; --card: #1a1d22; --text: #e9ecf1; --muted: #a2abb8; --accent: #5aa2f0; --border: #2a2f37; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    main { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; }
+    header { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+    header img { width: 40px; height: 40px; border-radius: 10px; }
+    h1 { font-size: 28px; margin: 0; }
+    h2 { font-size: 19px; margin: 32px 0 8px; }
+    .muted { color: var(--muted); }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px 20px; margin: 18px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 15px; }
+    th, td { text-align: left; vertical-align: top; padding: 10px 8px; border-top: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: .03em; border-top: 0; }
+    a { color: var(--accent); }
+    li { margin: 4px 0; }
+  </style>
+</head>
+<body>
+<main>
+  <header><img src="icon-192.png" alt=""><h1>Privacy policy</h1></header>
+  <p class="muted">Nudge (web app and Android app) · Effective 13 December 2026</p>
+
+  <div class="card">
+    <b>In short:</b> Nudge keeps your data on your own device. Nothing leaves it unless you turn on account sync,
+    add your own AI key, or create a website watcher. There are no ads, no analytics and no tracking, and your data is never sold or shared.
+  </div>
+
+  <h2>What stays on your device</h2>
+  <p>Your reminders, plans, notes, watchers and settings are stored on the device you use (in the browser's storage on the web,
+    in the app's storage on Android). AI keys you add are stored only on that device and are never included in backups, sync files or account sync.</p>
+
+  <h2>When data leaves your device</h2>
+  <table>
+    <tr><th>Feature (all optional)</th><th>What is sent</th><th>To whom</th></tr>
+    <tr><td>☁️ Sync with your Google account</td>
+      <td>Your name, email and profile photo (for sign-in), and your reminders, plans, notes, watchers and settings.
+        Notes you mark private, the reminders made from them, and AI keys are <b>not</b> sent.</td>
+      <td>Google Firebase (Authentication and Cloud Firestore), stored under your account and readable only by you.</td></tr>
+    <tr><td>🤖 AI helper (your own key)</td>
+      <td>The text of a message the app couldn't understand on its own, today's date and your time zone; for watchers, short parts of a changed web page. Private notes are never sent.</td>
+      <td>The AI provider whose key you added (for example Groq, Google Gemini or OpenRouter), under their own terms.</td></tr>
+    <tr><td>👀 Website watchers (Android app)</td>
+      <td>The app visits the web pages you choose and, if you add a search key, sends your watch question as a search.</td>
+      <td>Those websites, and Tavily or DuckDuckGo for search.</td></tr>
+    <tr><td>💾 Backup and sync files</td>
+      <td>A file you save and move yourself.</td>
+      <td>Wherever you choose to keep or send it.</td></tr>
+  </table>
+  <p class="muted">The web app is hosted on GitHub Pages; like any website host, GitHub may log technical data such as IP addresses (see GitHub's privacy statement).
+    Android notifications are created on your phone and are not sent through any server.</p>
+
+  <h2>Your choices and rights</h2>
+  <ul>
+    <li><b>Delete your cloud copy:</b> Settings → <i>Delete my cloud data</i> deletes everything Nudge stored for your account and the sign-in account itself.</li>
+    <li><b>Delete everything on a device:</b> Settings → <i>Erase everything</i>, or uninstall the app / clear the site's data.</li>
+    <li><b>Take your data with you:</b> Settings → <i>Save backup file</i> gives you all of it as a JSON file.</li>
+    <li><b>Stop sharing:</b> sign out of sync, remove your AI key, or stop a watcher at any time.</li>
+  </ul>
+  <p>We keep cloud data only while your account sync is on; deleting it removes it from Cloud Firestore.
+    Nudge is a general-purpose app and is not directed at children under 13.</p>
+
+  <h2>Security</h2>
+  <p>Connections use HTTPS. In the cloud, security rules let each signed-in person read and write only their own data.</p>
+
+  <h2>Changes and contact</h2>
+  <p>If this policy changes, the new version will be posted on this page with a new date.
+    Questions or requests: open an issue at <a href="https://github.com/PragyanshSuman/nudge-app/issues">github.com/PragyanshSuman/nudge-app/issues</a>.</p>
+
+  <p><a href="./">← Back to Nudge</a></p>
+</main>
+</body>
+</html>

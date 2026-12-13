@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="nudge-mode" content="local">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#257de0">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Nudge">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Nudge</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="stylesheet" href="./app.css">
+  <script src="./app.js" defer></script>
+  <script type="module" crossorigin src="./assets/index-BlQi9JLB.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DCXQ8fku.css">
+</head>
+<body>
+  <!-- Shown when not signed in -->
+  <div id="login" class="center-page" hidden>
+    <div class="login-card">
+      <div class="logo-mark big"></div>
+      <h1>Nudge</h1>
+      <p>Your reminders, memory and website watchers.</p>
+      <ol class="steps">
+        <li>Open your bot in Telegram</li>
+        <li>Send <code>/web</code></li>
+        <li>Tap the link it sends you</li>
+      </ol>
+      <p class="muted small">Links work once, for 10 minutes. You stay signed in on this device.</p>
+    </div>
+  </div>
+
+  <div id="app" hidden>
+    <aside class="sidebar">
+      <div class="brand"><div class="logo-mark"></div><span>Nudge</span></div>
+      <nav class="nav" aria-label="Sections"></nav>
+      <div class="sidebar-foot muted small" id="clock"></div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div class="brand mobile-only"><div class="logo-mark"></div><span id="topbar-title">Nudge</span></div>
+        <h1 class="page-title desktop-only" id="page-title">Home</h1>
+        <div class="topbar-actions">
+          <button class="icon-btn" id="search-btn" title="Search (/)" aria-label="Search" hidden></button>
+          <button class="icon-btn mobile-only" id="status-btn" title="Status" aria-label="Status"></button>
+          <button class="icon-btn" id="theme-btn" title="Theme" aria-label="Switch theme"></button>
+          <button class="icon-btn" id="refresh-btn" title="Refresh" aria-label="Refresh"></button>
+        </div>
+      </header>
+
+      <main id="content">
+        <!-- HOME -->
+        <section class="tab" data-tab="home">
+          <div class="hero-card">
+            <div class="hero-main">
+              <div class="hero-greet" id="greet">Hello</div>
+              <div class="hero-date" id="today-date"></div>
+              <div class="digital" id="digital" aria-live="off"><span class="hm">--:--</span><span class="sec">:--</span><span class="ampm"></span></div>
+              <div class="tz-label">India Standard Time</div>
+              <div class="day-progress" id="day-progress" hidden></div>
+            </div>
+            <svg class="analog" id="analog" viewBox="0 0 120 120" role="img" aria-label="Clock">
+              <circle class="face" cx="60" cy="60" r="56"/>
+              <g id="ticks"></g>
+              <line class="hand hour" id="hand-h" x1="60" y1="60" x2="60" y2="32"/>
+              <line class="hand min" id="hand-m" x1="60" y1="60" x2="60" y2="18"/>
+              <line class="hand sec" id="hand-s" x1="60" y1="70" x2="60" y2="12"/>
+              <circle class="hub" cx="60" cy="60" r="3.5"/>
+            </svg>
+            <div class="next-up" id="next-up" hidden></div>
+          </div>
+          <div class="week-strip" id="week-strip"></div>
+          <div class="composer-slot" id="home-composer"></div>
+          <div id="home-data"><div class="skeleton"></div></div>
+        </section>
+
+        <!-- CALENDAR -->
+        <section class="tab" data-tab="calendar" hidden>
+          <div class="cal-layout">
+            <div class="card cal-card">
+              <div class="cal-head">
+                <div>
+                  <h2 id="cal-title">Calendar</h2>
+                  <div class="muted small" id="cal-sub"></div>
+                </div>
+                <div class="cal-nav">
+                  <button class="icon-btn" id="cal-prev" aria-label="Previous month"></button>
+                  <button class="btn sm" id="cal-today">Today</button>
+                  <button class="icon-btn" id="cal-next" aria-label="Next month"></button>
+                </div>
+              </div>
+              <div class="cal-dow" aria-hidden="true"><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div></div>
+              <div class="cal-grid" id="cal-grid" role="grid" tabindex="0" aria-label="Month view. Use arrow keys to move between days."><div class="skeleton" style="grid-column: 1 / -1"></div></div>
+              <div class="cal-legend" id="cal-legend"></div>
+            </div>
+            <div class="cal-side">
+              <div class="card day-card">
+                <div class="day-head" id="day-head"></div>
+                <div class="composer-slot" id="cal-composer"></div>
+                <label class="switch-row"><input type="checkbox" id="show-pings"> <span>Show reminder pings</span></label>
+                <div id="day-agenda"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- REMINDERS -->
+        <section class="tab" data-tab="reminders" hidden>
+          <div class="page-head" id="rem-head"></div>
+          <div class="composer-slot" id="rem-composer"></div>
+          <div class="toolbar">
+            <div class="segmented" id="rem-status">
+              <button data-v="active" class="on">Upcoming</button><button data-v="done">Done</button>
+            </div>
+            <div class="chips scroll-x" id="rem-kinds"></div>
+          </div>
+          <div id="rem-data"><div class="skeleton"></div></div>
+        </section>
+
+        <!-- PLANS -->
+        <section class="tab" data-tab="plans" hidden>
+          <div id="plans-data"><div class="skeleton"></div></div>
+        </section>
+        <!-- WATCHERS -->
+        <section class="tab" data-tab="watchers" hidden>
+          <div class="page-head" id="watch-head"></div>
+          <div class="composer-slot" id="watch-composer"></div>
+          <div id="watch-data"><div class="skeleton"></div></div>
+        </section>
+
+        <!-- MEMORY -->
+        <section class="tab" data-tab="memory" hidden>
+          <div class="page-head" id="mem-head"></div>
+          <div class="card ask-hero">
+            <div class="ask-title"><span class="ask-badge">🔎</span><div><b>Ask your memory</b>
+              <div class="muted small" id="ask-note">🔒 Answered by your local model only. Your facts never go to cloud AI.</div></div></div>
+            <form id="ask-form" class="ask-row" autocomplete="off">
+              <input id="ask-input" placeholder="e.g. when does my passport expire?" aria-label="Question">
+              <button class="btn primary" type="submit">Ask</button>
+            </form>
+            <div id="ask-answer"></div>
+          </div>
+          <div class="composer-slot" id="mem-composer"></div>
+          <div class="toolbar">
+            <div class="segmented" id="fact-kind">
+              <button data-v="all" class="on">All</button><button data-v="dated">With date</button><button data-v="private">Private</button>
+            </div>
+            <div class="search-row"><span class="search-ico" aria-hidden="true">⌕</span><input id="fact-filter" placeholder="Filter facts…" aria-label="Filter facts"></div>
+          </div>
+          <div id="mem-data"><div class="skeleton"></div></div>
+        </section>
+
+        <!-- STATUS -->
+        <section class="tab" data-tab="status" hidden>
+          <div class="page-head" id="status-head"></div>
+          <div id="status-data"><div class="skeleton"></div></div>
+        </section>
+      </main>
+    </div>
+
+    <nav class="bottom-nav" aria-label="Sections"></nav>
+  </div>
+
+  <dialog id="sheet" class="sheet" aria-labelledby="sheet-title"></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <div id="tooltip" class="tooltip" hidden></div>
+</body>
+</html>
